@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --pink:#f4a7b9;--pink-light:#fde8ef;--pink-mid:#e8849a;--cream:#fff9f5;
+    --rose:#c9566e;--warm:#f7e0d8;--text:#3a2030;--muted:#8a6070;
+    --card-bg:#fffcfb;--shadow:0 4px 20px rgba(180,80,100,0.10);
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+  ::-webkit-scrollbar{width:6px}
+  ::-webkit-scrollbar-track{background:var(--pink-light)}
+  ::-webkit-scrollbar-thumb{background:var(--pink);border-radius:10px}
+
+  /* TEDDY BEARS */
+  .teddy{position:fixed;width:80px;z-index:100;pointer-events:none;animation:teddy-sway 3s ease-in-out infinite}
+  .teddy-left{left:-5px;top:50%;transform:translateY(-50%)}
+  .teddy-right{right:-5px;top:50%;transform:translateY(-50%);animation-delay:1.5s}
+  @keyframes teddy-sway{0%,100%{transform:translateY(-50%) rotate(-5deg)}50%{transform:translateY(-52%) rotate(5deg)}}
+
+  /* HEARTS */
+  .hearts-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+  .heart{position:absolute;opacity:0;animation:float-heart linear infinite}
+  @keyframes float-heart{
+    0%{opacity:0;transform:translateY(100vh) scale(0.5) rotate(-15deg)}
+    10%{opacity:0.6}80%{opacity:0.3}
+    100%{opacity:0;transform:translateY(-20vh) scale(1.2) rotate(15deg)}
+  }
+
+  /* HEADER */
+  header{position:relative;z-index:10;text-align:center;padding:3rem 1rem 1.5rem;background:linear-gradient(180deg,#fde8ef 0%,var(--cream) 100%)}
+  .avatar{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--rose));margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem;border:4px solid white;box-shadow:0 0 0 6px var(--pink-light),var(--shadow);animation:pulse-avatar 2.5s ease-in-out infinite}
+  @keyframes pulse-avatar{0%,100%{box-shadow:0 0 0 6px var(--pink-light),var(--shadow)}50%{box-shadow:0 0 0 10px #fbd4e2,var(--shadow)}}
+  header h1{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--text);letter-spacing:-0.5px}
+  header p.tagline{color:var(--muted);font-size:1rem;font-weight:300;margin-top:0.3rem;font-style:italic}
+  .heart-divider{text-align:center;margin:0.5rem 0 1.5rem;font-size:1.4rem;color:var(--pink);animation:heartbeat 1.2s ease-in-out infinite}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.3)}28%{transform:scale(1)}42%{transform:scale(1.2)}70%{transform:scale(1)}}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,249,245,0.92);backdrop-filter:blur(10px);display:flex;justify-content:center;gap:0.5rem;padding:0.75rem 1rem;border-bottom:1px solid var(--pink-light)}
+  nav a{text-decoration:none;color:var(--muted);font-size:0.85rem;font-weight:500;padding:0.4rem 1rem;border-radius:20px;transition:all 0.25s;border:1.5px solid transparent}
+  nav a:hover,nav a.active{background:var(--pink-light);color:var(--rose);border-color:var(--pink)}
+
+  main{position:relative;z-index:10;max-width:1100px;margin:0 auto;padding:2rem 1rem 4rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text);margin:2rem 0 1.25rem;display:flex;align-items:center;gap:0.6rem}
+  .section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--pink),transparent)}
+
+  /* PINTEREST MASONRY */
+  .pin-grid{columns:3 260px;gap:14px;margin-bottom:2rem}
+  @media(max-width:600px){.pin-grid{columns:2 160px}}
+  .pin{break-inside:avoid;margin-bottom:14px;background:var(--card-bg);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;position:relative}
+  .pin:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 12px 36px rgba(180,80,100,0.18)}
+  .pin-img{width:100%;background:linear-gradient(135deg,var(--pink-light),var(--warm));padding:2rem;font-size:3rem;min-height:120px;display:flex;align-items:center;justify-content:center}
+  .pin-img.tall{min-height:180px}
+  .pin-img.short{min-height:90px}
+  .pin-body{padding:0.9rem 1rem 1rem}
+  .pin-tag{display:inline-block;background:var(--pink-light);color:var(--rose);font-size:0.7rem;font-weight:500;padding:0.2rem 0.6rem;border-radius:20px;margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px}
+  .pin-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.3rem}
+  .pin-desc{font-size:0.82rem;color:var(--muted);line-height:1.5}
+  .pin-save{position:absolute;top:10px;right:10px;background:var(--rose);color:white;border:none;border-radius:20px;padding:0.3rem 0.75rem;font-size:0.75rem;font-weight:500;cursor:pointer;opacity:0;transition:opacity 0.2s}
+  .pin:hover .pin-save{opacity:1}
+
+  /* SKILLS */
+  .skills-board{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:2rem}
+  .skill-pin{background:var(--card-bg);border:1.5px solid var(--pink-light);border-radius:12px;padding:0.75rem 1.2rem;display:flex;align-items:center;gap:0.6rem;transition:all 0.25s}
+  .skill-pin:hover{background:var(--pink-light);border-color:var(--pink);transform:translateY(-2px)}
+  .skill-pin .sk-icon{font-size:1.4rem}
+  .skill-pin .sk-name{font-weight:500;font-size:0.9rem;color:var(--text)}
+  .skill-pin .sk-level{font-size:0.75rem;color:var(--muted)}
+
+  /* ABOUT */
+  .about-card{background:var(--card-bg);border-radius:20px;padding:2rem;box-shadow:var(--shadow);display:flex;gap:1.5rem;align-items:flex-start;margin-bottom:2rem;border:1px solid var(--pink-light)}
+  .about-card .big-icon{font-size:3rem;flex-shrink:0;animation:heartbeat 1.5s ease-in-out infinite}
+  .about-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:0.5rem;color:var(--text)}
+  .about-card p{color:var(--muted);font-size:0.92rem;line-height:1.7}
+
+  /* CONTACT */
+  .contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:2rem}
+  .contact-pin{background:var(--card-bg);border:1.5px solid var(--pink-light);border-radius:14px;padding:0.85rem 1.4rem;font-size:0.88rem;color:var(--rose);font-weight:500;transition:all 0.25s;text-decoration:none;display:inline-block}
+  .contact-pin:hover{background:var(--rose);color:white;transform:translateY(-2px);box-shadow:0 6px 20px rgba(180,80,100,0.25)}
+
+  footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:0.82rem;position:relative;z-index:10}
+  footer span{color:var(--pink)}
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="hearts"></div>
+
+<!-- Teddy Bear LEFT -->
+<div class="teddy teddy-left">
+  <svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="18" cy="22" r="12" fill="#e8a0b0"/>
+    <circle cx="62" cy="22" r="12" fill="#e8a0b0"/>
+    <circle cx="18" cy="22" r="7" fill="#f4c0ce"/>
+    <circle cx="62" cy="22" r="7" fill="#f4c0ce"/>
+    <ellipse cx="40" cy="38" rx="26" ry="24" fill="#e8a0b0"/>
+    <ellipse cx="40" cy="44" rx="14" ry="10" fill="#f4c0ce"/>
+    <circle cx="32" cy="34" r="4" fill="#3a2030"/>
+    <circle cx="48" cy="34" r="4" fill="#3a2030"/>
+    <circle cx="33" cy="33" r="1.5" fill="white"/>
+    <circle cx="49" cy="33" r="1.5" fill="white"/>
+    <ellipse cx="40" cy="42" rx="3" ry="2" fill="#c96878"/>
+    <path d="M35 46 Q40 50 45 46" stroke="#c96878" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="40" cy="78" rx="22" ry="20" fill="#e8a0b0"/>
+    <ellipse cx="40" cy="80" rx="13" ry="11" fill="#f4c0ce"/>
+    <ellipse cx="14" cy="72" rx="9" ry="7" fill="#e8a0b0" transform="rotate(-25,14,72)"/>
+    <ellipse cx="66" cy="72" rx="9" ry="7" fill="#e8a0b0" transform="rotate(25,66,72)"/>
+    <ellipse cx="28" cy="94" rx="10" ry="7" fill="#e8a0b0"/>
+    <ellipse cx="52" cy="94" rx="10" ry="7" fill="#e8a0b0"/>
+    <path d="M34 56 Q40 52 46 56 Q40 60 34 56Z" fill="#c9566e"/>
+    <circle cx="40" cy="56" r="3" fill="#f4a7b9"/>
+  </svg>
+</div>
+
+<!-- Teddy Bear RIGHT -->
+<div class="teddy teddy-right">
+  <svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="18" cy="22" r="12" fill="#e8a0b0"/>
+    <circle cx="62" cy="22" r="12" fill="#e8a0b0"/>
+    <circle cx="18" cy="22" r="7" fill="#f4c0ce"/>
+    <circle cx="62" cy="22" r="7" fill="#f4c0ce"/>
+    <ellipse cx="40" cy="38" rx="26" ry="24" fill="#e8a0b0"/>
+    <ellipse cx="40" cy="44" rx="14" ry="10" fill="#f4c0ce"/>
+    <circle cx="32" cy="34" r="4" fill="#3a2030"/>
+    <circle cx="48" cy="34" r="4" fill="#3a2030"/>
+    <circle cx="33" cy="33" r="1.5" fill="white"/>
+    <circle cx="49" cy="33" r="1.5" fill="white"/>
+    <ellipse cx="40" cy="42" rx="3" ry="2" fill="#c96878"/>
+    <path d="M35 46 Q40 50 45 46" stroke="#c96878" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="40" cy="78" rx="22" ry="20" fill="#e8a0b0"/>
+    <ellipse cx="40" cy="80" rx="13" ry="11" fill="#f4c0ce"/>
+    <ellipse cx="14" cy="72" rx="9" ry="7" fill="#e8a0b0" transform="rotate(-25,14,72)"/>
+    <ellipse cx="66" cy="72" rx="9" ry="7" fill="#e8a0b0" transform="rotate(25,66,72)"/>
+    <ellipse cx="28" cy="94" rx="10" ry="7" fill="#e8a0b0"/>
+    <ellipse cx="52" cy="94" rx="10" ry="7" fill="#e8a0b0"/>
+    <path d="M34 56 Q40 52 46 56 Q40 60 34 56Z" fill="#c9566e"/>
+    <circle cx="40" cy="56" r="3" fill="#f4a7b9"/>
+  </svg>
+</div>
+
+<header>
+  <div class="avatar">🌸</div>
+  <h1>surya p santhosh</h1>
+  <p class="tagline">Web Developer · Creative Coder · Digital Dreamer</p>
+  <div class="heart-divider">♥</div>
+</header>
+
+<nav>
+  <a href="#about" class="active">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+  <div id="about">
+    <h2 class="section-title">♡ About Me</h2>
+    <div class="about-card">
+      <div class="big-icon">🐻</div>
+      <div>
+        <h3>Hello, I'm surya p santhosh!</h3>
+        <p>A passionate web developer who loves crafting beautiful, responsive, and user-friendly digital experiences. I blend creative design with clean code to build web apps that feel as good as they look. When I'm not coding, you'll find me exploring new tech, sipping tea, and dreaming in pixels.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="skills">
+    <h2 class="section-title">♡ My Skills Board</h2>
+    <div class="skills-board">
+      <div class="skill-pin"><span class="sk-icon">🌐</span><div><div class="sk-name">HTML5</div><div class="sk-level">Expert</div></div></div>
+      <div class="skill-pin"><span class="sk-icon">🎨</span><div><div class="sk-name">CSS3</div><div class="sk-level">Expert</div></div></div>
+      <div class="skill-pin"><span class="sk-icon">⚡</span><div><div class="sk-name">JavaScript</div><div class="sk-level">Advanced</div></div></div>
+      <div class="skill-pin"><span class="sk-icon">🐍</span><div><div class="sk-name">Python</div><div class="sk-level">Intermediate</div></div></div>
+      <div class="skill-pin"><span class="sk-icon">☕</span><div><div class="sk-name">Java</div><div class="sk-level">Intermediate</div></div></div>
+      <div class="skill-pin"><span class="sk-icon">📱</span><div><div class="sk-name">Responsive Design</div><div class="sk-level">Expert</div></div></div>
+      <div class="skill-pin"><span class="sk-icon">🔧</span><div><div class="sk-name">Git & Version Control</div><div class="sk-level">Advanced</div></div></div>
+    </div>
+  </div>
+
+  <div id="projects">
+    <h2 class="section-title">♡ Pinned Projects</h2>
+    <div class="pin-grid">
+
+      <div class="pin">
+        <div class="pin-img tall">🌐</div>
+        <button class="pin-save">Save ♡</button>
+        <div class="pin-body">
+          <span class="pin-tag">HTML · CSS</span>
+          <div class="pin-title">Personal Blog Website</div>
+          <div class="pin-desc">A beautifully crafted responsive blog with custom animations and dark mode support.</div>
+        </div>
+      </div>
+
+      <div class="pin">
+        <div class="pin-img short">⚡</div>
+        <button class="pin-save">Save ♡</button>
+        <div class="pin-body">
+          <span class="pin-tag">JavaScript</span>
+          <div class="pin-title">To-Do App</div>
+          <div class="pin-desc">Minimal & elegant task manager with local storage persistence.</div>
+        </div>
+      </div>
+
+      <div class="pin">
+        <div class="pin-img">🐍</div>
+        <button class="pin-save">Save ♡</button>
+        <div class="pin-body">
+          <span class="pin-tag">Python</span>
+          <div class="pin-title">Data Dashboard</div>
+          <div class="pin-desc">Python-powered interactive analytics dashboard with beautiful charts.</div>
+        </div>
+      </div>
+
+      <div class="pin">
+        <div class="pin-img tall">🎨</div>
+        <button class="pin-save">Save ♡</button>
+        <div class="pin-body">
+          <span class="pin-tag">CSS · Animations</span>
+          <div class="pin-title">CSS Art Gallery</div>
+          <div class="pin-desc">Pure CSS illustrations and micro-animations — no JavaScript needed.</div>
+        </div>
+      </div>
+
+      <div class="pin">
+        <div class="pin-img short">☕</div>
+        <button class="pin-save">Save ♡</button>
+        <div class="pin-body">
+          <span class="pin-tag">Java</span>
+          <div class="pin-title">Library System</div>
+          <div class="pin-desc">OOP-based library management app built in Java with clean architecture.</div>
+        </div>
+      </div>
+
+      <div class="pin">
+        <div class="pin-img">🌸</div>
+        <button class="pin-save">Save ♡</button>
+        <div class="pin-body">
+          <span class="pin-tag">HTML · JS · CSS</span>
+          <div class="pin-title">This Portfolio!</div>
+          <div class="pin-desc">A Pinterest-themed, animated portfolio showcasing all my work and skills.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="contact">
+    <h2 class="section-title">♡ Let's Connect</h2>
+    <div class="contact-row">
+      <a href="mailto:suryapsanthosh@email.com" class="contact-pin">✉️ suryapsanthosh@email.com</a>
+      <a href="#" class="contact-pin">💼 LinkedIn</a>
+      <a href="#" class="contact-pin">🐙 GitHub</a>
+      <a href="#" class="contact-pin">🐦 Twitter</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>Made with <span>♥</span> by surya p santhosh · 2026</footer>
+
+<script>
+  const heartsContainer = document.getElementById('hearts');
+  const heartColors = ['#f4a7b9','#e8849a','#fde8ef','#c9566e','#f7c6d0'];
+  for(let i = 0; i < 18; i++){
+    const wrap = document.createElement('div');
+    wrap.className = 'heart';
+    const size = 12 + Math.random() * 20;
+    wrap.style.cssText = `left:${Math.random()*100}%;width:${size}px;height:${size}px;animation-duration:${8+Math.random()*10}s;animation-delay:${Math.random()*15}s`;
+    wrap.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" fill="${heartColors[i%heartColors.length]}"/></svg>`;
+    heartsContainer.appendChild(wrap);
+  }
+
+  const sections = document.querySelectorAll('div[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if(window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+  });
+
+  document.querySelectorAll('.pin-save').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      btn.textContent = 'Saved ♥';
+      btn.style.background = '#f4a7b9';
+      btn.style.opacity = '1';
+    });
+  });
+</script>
+</body>
+</html>
